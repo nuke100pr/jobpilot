@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.next/
+.turbo/
+coverage/
+*.log
+.env
+.env.*
+!.env.example
+__pycache__/
+.venv/
+*.pyc
+.pytest_cache/
+.DS_Store
+apps/extension/*.zip

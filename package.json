@@ -1,0 +1,22 @@
+{
+  "name": "jobpilot",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "scripts": {
+    "dev:api": "pnpm --filter @jobpilot/api dev",
+    "dev:agents": "pnpm --filter @jobpilot/agents dev",
+    "dev:worker": "pnpm --filter @jobpilot/worker dev",
+    "dev:web": "pnpm --filter @jobpilot/web dev",
+    "db:migrate": "pnpm --filter @jobpilot/db migrate",
+    "db:seed": "pnpm --filter @jobpilot/db seed",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "test": "pnpm -r --if-present test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.0"
+  }
+}
