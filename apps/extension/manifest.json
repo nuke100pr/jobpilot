@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "JobPilot",
+  "version": "0.1.0",
+  "description": "Save any job posting to JobPilot in one click.",
+  "action": { "default_popup": "popup.html", "default_title": "Save to JobPilot" },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "options_page": "options.html",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["http://localhost:4000/*"],
+  "externally_connectable": { "matches": ["http://localhost:3000/*"] }
+}

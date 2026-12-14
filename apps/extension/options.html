@@ -1,0 +1,20 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>JobPilot settings</title>
+    <style>
+      body { font: 14px ui-sans-serif, system-ui, sans-serif; max-width: 420px; margin: 40px auto; }
+      label { display: block; margin: 12px 0; }
+      input { width: 100%; padding: 6px 8px; box-sizing: border-box; }
+    </style>
+  </head>
+  <body>
+    <h2>JobPilot</h2>
+    <p>Point the extension at your JobPilot deployment. Sign in from the popup.</p>
+    <label>API URL <input id="apiUrl" /></label>
+    <label>Web app URL <input id="webUrl" /></label>
+    <button id="save">Save</button> <span id="msg"></span>
+    <script src="options.js" type="module"></script>
+  </body>
+</html>

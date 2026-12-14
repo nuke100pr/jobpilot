@@ -1,0 +1,19 @@
+{
+  "name": "@jobpilot/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@jobpilot/adapters": "workspace:*",
+    "@jobpilot/contracts": "workspace:*",
+    "@jobpilot/core": "workspace:*",
+    "pg-boss": "^10.1.5",
+    "zod": "^3.24.1"
+  }
+}
