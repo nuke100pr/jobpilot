@@ -12,8 +12,10 @@ export const applications = new Hono<AppEnv>();
 const sourceOf = (via: string) => (via === "token" ? "mcp" : via === "service" ? "chat" : "user");
 
 /**
- * List / search. `q` searches company and title; the trigram index
- * (jobs_search_trgm) keeps ILIKE '%...%' fast as the table grows.
+ * List / search. `q` searches company and title within the user's own jobs.
+ * Filtering jobs by user_id as well (not only applications) matters: it lets
+ * the prepared statement's generic plan start from the user's few hundred
+ * rows instead of every user's jobs (docs/performance.md).
  */
 applications.get("/applications", requireScope("applications:read"), async (c) => {
   const { userId } = principal(c);
@@ -24,7 +26,7 @@ applications.get("/applications", requireScope("applications:read"), async (c) =
     SELECT a.id, a.status, a.applied_at, a.status_changed_at, a.next_action, a.next_action_at, a.match_score,
            j.id AS job_id, j.company, j.title, j.location, j.url, j.source, j.parse_status
     FROM applications a JOIN jobs j ON j.id = a.job_id
-    WHERE a.user_id = ${userId}
+    WHERE a.user_id = ${userId} AND j.user_id = ${userId}
       ${status ? sql`AND a.status = ${status}` : sql``}
       ${words.length ? sql`AND ${words.map((w) => sql`(j.company || ' ' || j.title) ILIKE ${"%" + w.replace(/[%_\\]/g, "\\$&") + "%"}`).reduce((acc, cur) => sql`${acc} AND ${cur}`)}` : sql``}
     ORDER BY a.status_changed_at DESC
