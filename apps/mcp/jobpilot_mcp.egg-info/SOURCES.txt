@@ -1,0 +1,10 @@
+pyproject.toml
+jobpilot_mcp/__init__.py
+jobpilot_mcp/server.py
+jobpilot_mcp.egg-info/PKG-INFO
+jobpilot_mcp.egg-info/SOURCES.txt
+jobpilot_mcp.egg-info/dependency_links.txt
+jobpilot_mcp.egg-info/entry_points.txt
+jobpilot_mcp.egg-info/requires.txt
+jobpilot_mcp.egg-info/top_level.txt
+tests/test_server.py
