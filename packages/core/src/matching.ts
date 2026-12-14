@@ -18,7 +18,9 @@ export const MATCH_WEIGHTS = {
   sameThread: 100,
   jobId: 100,
   knownLink: 80,
-  titleSimilarity: 40, // multiplied by similarity 0..1
+  // An exact title match plus same company (55 + 10) clears MIN_SCORE alone; two
+  // applications with the same title tie, and the margin rule sends them to review.
+  titleSimilarity: 55, // multiplied by similarity 0..1
   appliedJustBefore: 30,
   onlyOpenAtCompany: 50,
   knownRecruiter: 20,

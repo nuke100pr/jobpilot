@@ -145,6 +145,18 @@ importers:
         specifier: ^3.700.0
         version: 3.1189.0
 
+  scripts:
+    dependencies:
+      '@modelcontextprotocol/sdk':
+        specifier: ^1.32.0
+        version: 1.32.2(zod@3.25.76)
+      pg-boss:
+        specifier: ^10.1.5
+        version: 10.4.2
+      postgres:
+        specifier: ^3.4.5
+        version: 3.4.11
+
 packages:
 
   '@aws-sdk/client-bedrock-runtime@3.1189.0':

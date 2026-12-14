@@ -100,6 +100,18 @@ describe("matching", () => {
     if (d.outcome === "auto_linked") expect(d.applicationId).toBe("assoc");
   });
 
+  it("auto-links on a distinguishing role title alone", () => {
+    const e = { ...base, roleTitle: "Associate Engineer" };
+    const d = decideMatch([scoreCandidate(e, cand("assoc", "Associate Engineer")), scoreCandidate(e, cand("sde", "SDE 1"))]);
+    expect(d.outcome).toBe("auto_linked");
+  });
+
+  it("does not auto-link two applications with the same title", () => {
+    const e = { ...base, roleTitle: "SDE 1" };
+    const d = decideMatch([scoreCandidate(e, cand("a", "SDE 1")), scoreCandidate(e, cand("b", "Software Development Engineer I"))]);
+    expect(d.outcome).toBe("needs_review");
+  });
+
   it("asks the user when nothing separates two applications", () => {
     const e = { ...base, classification: "assessment" as const, subject: "Please complete this HackerRank assessment" };
     const d = decideMatch([scoreCandidate(e, cand("assoc", "Associate Engineer")), scoreCandidate(e, cand("sde", "SDE"))]);

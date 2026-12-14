@@ -1,0 +1,38 @@
+[
+  {
+    "id": "demo-1",
+    "threadId": "thread-assoc",
+    "from": "Razorpay Careers <no-reply@greenhouse.io>",
+    "subject": "Thank you for applying to Razorpay",
+    "snippet": "We have received your application for the Associate Engineer role.",
+    "body": "Hi,\n\nThank you for applying for the Associate Engineer role at Razorpay. We have received your application and will be in touch.\n\nRazorpay Talent Team",
+    "receivedAt": "2026-12-10T10:00:00Z"
+  },
+  {
+    "id": "demo-2",
+    "threadId": "thread-test",
+    "from": "Razorpay Hiring <hiring@razorpay.com>",
+    "subject": "Next step: online assessment",
+    "snippet": "Please complete the HackerRank assessment within 3 days.",
+    "body": "Hi,\n\nThanks for your interest in Razorpay! Please complete this HackerRank assessment: https://www.hackerrank.com/test/abc123 within 3 days.\n\nRegards",
+    "receivedAt": "2026-12-11T09:00:00Z"
+  },
+  {
+    "id": "demo-3",
+    "threadId": "thread-otp",
+    "from": "HDFC Bank <alerts@hdfcbank.net>",
+    "subject": "Your OTP is 482910",
+    "snippet": "Do not share this OTP.",
+    "body": "Your OTP is 482910.",
+    "receivedAt": "2026-12-11T09:30:00Z"
+  },
+  {
+    "id": "demo-4",
+    "threadId": "thread-cred",
+    "from": "CRED Recruiting <talent@cred.club>",
+    "subject": "Your application to CRED",
+    "snippet": "Unfortunately we will not be moving forward.",
+    "body": "Hi,\n\nThank you for applying for the Backend Engineer role. Unfortunately, we will not be moving forward with your application at this time.\n\nCRED",
+    "receivedAt": "2026-12-12T12:00:00Z"
+  }
+]
