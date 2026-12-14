@@ -1,0 +1,80 @@
+# Everything JobPilot needs, on one machine:
+#   cp .env.example .env    # then fill in keys (or keep LLM_PROFILE=local and run Ollama)
+#   docker compose up --build
+#   open http://localhost:3000
+#
+# Free local models:  docker compose --profile ollama up --build
+#   then once: docker compose exec ollama ollama pull llama3.2 && docker compose exec ollama ollama pull qwen2.5:7b && docker compose exec ollama ollama pull nomic-embed-text
+
+x-service-env: &service-env
+  DATABASE_URL: postgres://postgres:postgres@postgres:5432/jobpilot
+  API_URL: http://api:4000
+  AGENTS_URL: http://agents:4100
+  MCP_URL: http://mcp:4200/mcp
+  SERVICE_TOKEN: ${SERVICE_TOKEN:-dev-service-token-change-me}
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: jobpilot
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 3s
+      retries: 20
+
+  api:
+    build: { context: ., dockerfile: infra/node.Dockerfile, args: { APP: api } }
+    env_file: [.env]
+    environment:
+      <<: *service-env
+      API_URL: ${PUBLIC_API_URL:-http://localhost:4000}
+      WEB_URL: ${PUBLIC_WEB_URL:-http://localhost:3000}
+    ports: ["4000:4000"]
+    depends_on: { postgres: { condition: service_healthy } }
+
+  mcp:
+    build: { context: ., dockerfile: infra/mcp.Dockerfile }
+    environment:
+      JOBPILOT_API_URL: http://api:4000
+    ports: ["4200:4200"]
+    depends_on: [api]
+
+  agents:
+    build: { context: ., dockerfile: infra/node.Dockerfile, args: { APP: agents } }
+    env_file: [.env]
+    environment:
+      <<: *service-env
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://ollama:11434/v1}
+      WEB_URL: ${PUBLIC_WEB_URL:-http://localhost:3000}
+    ports: ["4100:4100"]
+    depends_on: [api, mcp]
+
+  worker:
+    build: { context: ., dockerfile: infra/node.Dockerfile, args: { APP: worker } }
+    env_file: [.env]
+    environment: *service-env
+    depends_on: [api, agents]
+
+  web:
+    build:
+      context: .
+      dockerfile: infra/web.Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${PUBLIC_API_URL:-http://localhost:4000}
+        NEXT_PUBLIC_AGENTS_URL: ${PUBLIC_AGENTS_URL:-http://localhost:4100}
+    ports: ["3000:3000"]
+    depends_on: [api]
+
+  ollama:
+    image: ollama/ollama
+    profiles: [ollama]
+    ports: ["11434:11434"]
+    volumes: [ollama:/root/.ollama]
+
+volumes:
+  pgdata:
+  ollama:
